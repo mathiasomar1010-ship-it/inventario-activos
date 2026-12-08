@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel · Inventario de activos fijos</title>
+<link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<div id="login" class="login-wrap hidden">
+  <form class="login-card" id="loginForm">
+    <h1>Inventario de activos fijos</h1>
+    <p>Acceso del administrador</p>
+    <div id="loginErr" class="err hidden"></div>
+    <div class="field"><label for="email">Correo</label><input id="email" type="email" required autocomplete="username"></div>
+    <div class="field"><label for="pass">Contraseña</label><input id="pass" type="password" required autocomplete="current-password"></div>
+    <button class="btn primary" style="width:100%;justify-content:center" type="submit">Ingresar</button>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">Activos fijos<small id="instName"></small></div>
+    <nav class="nav">
+      <a href="#/dashboard" data-r="dashboard">▦ Panel principal</a>
+      <a href="#/activos" data-r="activos">☰ Inventario</a>
+      <a href="#/nuevo" data-r="nuevo">＋ Nuevo activo</a>
+      <a href="#/qr" data-r="qr">▣ Códigos QR</a>
+    </nav>
+    <div class="side-foot"><span id="userEmail"></span><button class="btn sm" id="logout">Cerrar sesión</button></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="main">
+    <header class="topbar"><button class="btn sm" id="menuBtn">☰</button><h1 id="viewTitle"></h1></header>
+    <main id="view"></main>
+  </div>
+</div>
+
+<div id="printArea"></div>
+<div id="toast" class="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>
